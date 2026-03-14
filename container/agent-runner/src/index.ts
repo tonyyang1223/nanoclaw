@@ -389,10 +389,14 @@ async function runQuery(
     log(`Additional directories: ${extraDirs.join(', ')}`);
   }
 
+  // Model can be overridden via environment variable
+  const model = sdkEnv.ANTHROPIC_MODEL;
+
   for await (const message of query({
     prompt: stream,
     options: {
       cwd: '/workspace/group',
+      model,
       additionalDirectories: extraDirs.length > 0 ? extraDirs : undefined,
       resume: sessionId,
       resumeSessionAt: resumeAt,
